@@ -1,6 +1,6 @@
 <template>
     <div class="cards" >
-        <div class="card" v-for="ticket in tickets" style="width: 500px; margin: 10px;">
+        <div class="card" v-for="ticket in tickets" :key="ticket.id" style="width: 500px; margin: 10px;">
             <!-- {{ ticket.id}} -->
             <img :src="ticket.image" :alt="ticket.name" class="card-image" />
 
@@ -9,20 +9,106 @@
                 <p class="card-text">{{ ticket.price }}</p>
                 <p class="card-text">{{ ticket.description }}</p>
                 <p class="card-text">{{ ticket.benefits }}</p>
-
-                <!-- <ul class="benefits">
-                 <li v-for="(benefit, index) in ticket.benefits" :key="index">
-                    {{ benefit }}
-                  </li>
-               </ul> -->
+                <button :class="['btn', ticket.favourite? 'btn-success' : 'btn-danger']" @click="toggleFavourite(ticket.id)">{{ ticket.favourite ? 'favourite Added' : 'Add favourite'}}</button>
+           
             </div> 
         </div>  
     </div>
 </template>
- <style>
-  .cards{
-    display: flex;
-  }
+ <style> 
+/* Layout container */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 25px;
+  justify-content: center;
+  background: #f2f2f2; /* neutral background */
+}
+
+/* Card wrapper */
+.card {
+  width: 360px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Image */
+.card-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Card content */
+.card-body {
+  padding: 15px 18px;
+}
+
+.card-title {
+  font-size: 1.4rem;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.card-price {
+  font-size: 1.1rem;
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.card-description,
+.card-benefits {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.card-benefits {
+  font-style: italic;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+/* Neutral button */
+.btn-default {
+  background: #dcdcdc;
+  color: #333;
+}
+
+.btn-default:hover {
+  background: #c8c8c8;
+}
+
+/* When selected */
+.btn-active {
+  background: #4f4f4f;
+  color: white;
+}
+
+.btn-active:hover {
+  background: #3d3d3d;
+}
+  
 </style>
 <script>
     export default{
@@ -73,13 +159,14 @@
         },
         methods:{
             toggleFavourite(ticketID){
-                        const ticketFavourite = this.ticket(ticket => ticket.id === tickeyID)
+                        const ticketFavourite = this.tickets.find(ticket => ticket.id === ticketID)
                         if (ticketFavourite) {
-                            ticketFavourite = !ticketFavourte
+                            ticketFavourite.favourite = !ticketFavourite.favourite
         
             }
     
         }
-    }}
+    }
+  }
 
 </script>
